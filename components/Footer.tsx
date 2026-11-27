@@ -16,7 +16,6 @@ export default function Footer() {
           <nav aria-label="Liên kết cuối trang" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
             <Link href="/blog" className="transition hover:text-blue-700">Blog</Link>
             <Link href="/privacy" className="transition hover:text-blue-700">Quyền riêng tư</Link>
-            <a href="https://qrfree.io.vn" target="_blank" rel="noopener noreferrer" className="transition hover:text-blue-700">QRFree</a>
             <a href="https://vietdocs.io.vn" target="_blank" rel="noopener noreferrer" className="transition hover:text-blue-700">VietDocs</a>
           </nav>
         </div>
