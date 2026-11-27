@@ -1,43 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import Script from "next/script";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xoanenanh.io.vn"),
 
   title: {
-    default: "Xóa Nền Ảnh Online Miễn Phí bằng AI | Xoanenanh",
-    template: "%s | xoanenanh.io.vn",
+    default: "Xóa Nền Ảnh Online Miễn Phí | PNG Trong Suốt | Xoanenanh",
+    template: "%s | Xoanenanh",
   },
 
   description:
-    "Xóa nền ảnh miễn phí bằng AI chỉ trong vài giây. Hỗ trợ PNG, JPG, WEBP. Không cần đăng ký, không watermark, xử lý trực tiếp trên trình duyệt.",
-
-  keywords: [
-    "xóa nền ảnh",
-    "xóa background ảnh",
-    "xóa nền ảnh online",
-    "AI xóa nền",
-    "tách nền ảnh",
-    "remove background",
-    "background remover",
-    "transparent png",
-    "xóa phông ảnh",
-    "remove bg",
-    "xóa nền miễn phí",
-  ],
+    "Xóa nền ảnh online bằng AI, tải PNG trong suốt. Hỗ trợ JPG, PNG, WEBP; xử lý ngay trên trình duyệt, miễn phí và không cần đăng ký.",
 
   authors: [
     {
@@ -73,16 +47,16 @@ export const metadata: Metadata = {
     url: "https://xoanenanh.io.vn",
     siteName: "Xóa Nền Ảnh AI",
 
-    title: "Xóa Nền Ảnh AI Miễn Phí Online",
+    title: "Xóa Nền Ảnh Online Miễn Phí bằng AI",
 
     description:
-      "Xóa nền ảnh bằng AI chỉ trong vài giây. Miễn phí, không watermark, không cần đăng ký.",
+      "Tách nền ảnh và tải PNG trong suốt. Hỗ trợ JPG, PNG, WEBP; xử lý trên trình duyệt, không cần đăng ký.",
 
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/og-xoanenanh.png",
+        width: 1734,
+        height: 907,
         alt: "Xóa Nền Ảnh AI",
       },
     ],
@@ -91,12 +65,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Xóa Nền Ảnh AI Miễn Phí",
+    title: "Xóa Nền Ảnh Online Miễn Phí",
 
     description:
-      "Xóa nền ảnh online miễn phí bằng AI. Hỗ trợ PNG, JPG, WEBP.",
+      "Tách nền ảnh JPG, PNG, WEBP và tải xuống PNG trong suốt ngay trên trình duyệt.",
 
-    images: ["/og-image.png"],
+    images: ["/og-xoanenanh.png"],
   },
 
   category: "technology",
@@ -133,9 +107,7 @@ export default function RootLayout({
 
   return (
     <html lang="vi">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
@@ -144,27 +116,8 @@ export default function RootLayout({
           }}
         />
 
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-EE8LTNJH9H"
-          strategy="afterInteractive"
-        />
-
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-EE8LTNJH9H');
-          `}
-        </Script>
-
         {children}
-          
-        {/* Vercel Analytics */}
-        
-        <Analytics />
+        <AnalyticsConsent />
       </body>
     </html>
   );

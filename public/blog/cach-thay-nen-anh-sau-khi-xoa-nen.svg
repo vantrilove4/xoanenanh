@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#4338ca"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <pattern id="check" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#cbd5e1" d="M0 0h14v14H0zm14 14h14v14H14z"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="120" y="72" width="960" height="531" rx="38" fill="#fff"/>
+  <text x="175" y="145" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#4338ca">PNG · THIẾT KẾ</text>
+  <rect x="180" y="190" width="340" height="340" rx="24" fill="url(#check)"/>
+  <rect x="314" y="338" width="176" height="160" rx="16" fill="#bfdbfe" opacity=".9"/>
+  <circle cx="400" cy="300" r="47" fill="#fb923c"/>
+  <path d="M308 476c14-79 46-119 92-119s78 40 92 119" fill="#2563eb"/>
+  <path d="M243 365h48m-24-24v48" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+  <text x="575" y="278" font-family="Arial,sans-serif" font-size="25" fill="#64748b">Ghép chủ thể lên lớp nền mới</text>
+  <text x="575" y="358" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">Cách thay nền ảnh</text>
+  <text x="575" y="414" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#4338ca">sau khi xóa nền</text>
+  <text x="575" y="485" font-family="Arial,sans-serif" font-size="22" fill="#64748b">Căn lớp, viền, ánh sáng và định dạng xuất</text>
+</svg>

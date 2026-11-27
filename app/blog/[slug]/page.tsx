@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -6,9 +7,13 @@ import {
   ArrowRight,
   CalendarDays,
   ChevronRight,
+  Clock3,
 } from "lucide-react";
 
 import { blogPosts, getPostBySlug } from "@/lib/blog";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { formatBlogDate } from "@/lib/formatBlogDate";
 
 interface PageProps {
   params: Promise<{
@@ -50,11 +55,12 @@ export async function generateMetadata({
       locale: "vi_VN",
       type: "article",
       publishedTime: post.date,
+      ...(post.updatedAt && post.updatedAt !== post.date
+        ? { modifiedTime: post.updatedAt }
+        : {}),
       images: [
         {
           url: post.image,
-          width: 1200,
-          height: 675,
           alt: post.title,
         },
       ],
@@ -89,16 +95,14 @@ export default async function BlogPostPage({
     "@id": `${postUrl}#article`,
     headline: post.title,
     description: post.description,
-    image: [`${baseUrl}${post.image}`],
+    image: [new URL(post.image, baseUrl).toString()],
     datePublished: post.date,
-    dateModified: post.updatedAt || post.date,
+    ...(post.updatedAt && post.updatedAt !== post.date
+      ? { dateModified: post.updatedAt }
+      : {}),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,
-    },
-    author: {
-      "@type": "Person",
-      name: "Tri Nguyen",
     },
     publisher: {
       "@type": "Organization",
@@ -134,7 +138,17 @@ export default async function BlogPostPage({
   };
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Navbar />
+      <main id="main-content" className="min-h-screen bg-slate-50">
       {/* Breadcrumb */}
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-5xl px-6 py-4">
@@ -174,11 +188,17 @@ export default async function BlogPostPage({
 
             <span className="flex items-center gap-1.5 text-sm text-slate-500">
               <CalendarDays size={15} />
-              {new Date(post.date).toLocaleDateString("vi-VN")}
+              Đăng {formatBlogDate(post.date)}
             </span>
+            {post.updatedAt && post.updatedAt !== post.date && (
+              <span className="flex items-center gap-1.5 text-sm text-slate-500">
+                <Clock3 size={15} />
+                Cập nhật {formatBlogDate(post.updatedAt)}
+              </span>
+            )}
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-slate-950 md:text-5xl">
             {post.title}
           </h1>
 
@@ -191,9 +211,12 @@ export default async function BlogPostPage({
       {/* Article image */}
       <div className="mx-auto max-w-5xl px-6">
         <div className="overflow-hidden rounded-3xl bg-slate-100 shadow-sm">
-          <img
+          <Image
             src={post.image}
             alt={post.title}
+            width={1200}
+            height={675}
+            unoptimized
             className="h-auto w-full object-cover"
           />
         </div>
@@ -220,7 +243,7 @@ export default async function BlogPostPage({
                   key={index}
                   className="my-6 space-y-3 pl-6 text-lg leading-8 text-slate-700"
                 >
-                  {block.items?.map((item, itemIndex) => (
+                  {block.items.map((item, itemIndex) => (
                     <li key={itemIndex}>{item}</li>
                   ))}
                 </ul>
@@ -239,12 +262,12 @@ export default async function BlogPostPage({
         </div>
 
         {/* CTA */}
-        <div className="mt-16 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 p-8 text-center text-white md:p-10">
+        <div className="mt-16 rounded-3xl bg-slate-950 p-8 text-center text-white md:p-10">
           <h2 className="text-2xl font-bold">
             Bạn muốn xóa nền ảnh ngay?
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl leading-7 text-blue-100">
+          <p className="mx-auto mt-3 max-w-xl leading-7 text-slate-300">
             Tải ảnh lên và để AI tự động tách nền trực tiếp trên trình duyệt
             của bạn.
           </p>
@@ -269,7 +292,38 @@ export default async function BlogPostPage({
           </Link>
         </div>
       </article>
-    </main>
-   
+
+      {post.relatedSlugs && post.relatedSlugs.length > 0 && (
+        <section aria-labelledby="related-posts-title" className="mx-auto max-w-5xl px-6 pb-14">
+          <h2 id="related-posts-title" className="text-2xl font-semibold tracking-tight text-slate-950">
+            Bài viết liên quan
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {post.relatedSlugs.map((relatedSlug) => {
+              const relatedPost = getPostBySlug(relatedSlug);
+              if (!relatedPost) return null;
+
+              return (
+                <article key={relatedPost.slug} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
+                    {relatedPost.category}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold text-slate-950">
+                    <Link href={`/blog/${relatedPost.slug}`} className="hover:text-blue-700">
+                      {relatedPost.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {relatedPost.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+      </main>
+      <Footer />
+    </>
   );
 }

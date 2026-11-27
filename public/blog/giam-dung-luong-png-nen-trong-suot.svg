@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#047857"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <pattern id="check" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#cbd5e1" d="M0 0h12v12H0zm12 12h12v12H12z"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="120" y="72" width="960" height="531" rx="38" fill="#fff"/>
+  <text x="175" y="145" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#047857">TỐI ƯU ẢNH · PNG</text>
+  <rect x="180" y="190" width="340" height="340" rx="24" fill="url(#check)"/>
+  <path d="M270 260h120l48 48v176H270z" fill="#fff" stroke="#2563eb" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M390 260v54h48" fill="none" stroke="#2563eb" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="296" y="380" width="115" height="46" rx="23" fill="#d1fae5"/>
+  <text x="313" y="412" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#047857">PNG</text>
+  <path d="M350 353v-28m0 0-13 13m13-13 13 13m0 114v28m0 0-13-13m13 13 13-13" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="575" y="278" font-family="Arial,sans-serif" font-size="25" fill="#64748b">Giữ vùng alpha trong suốt</text>
+  <text x="575" y="358" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">Giảm dung lượng</text>
+  <text x="575" y="414" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#047857">PNG trong suốt</text>
+  <text x="575" y="485" font-family="Arial,sans-serif" font-size="22" fill="#64748b">Tối ưu kích thước mà vẫn giữ nền trong suốt</text>
+</svg>

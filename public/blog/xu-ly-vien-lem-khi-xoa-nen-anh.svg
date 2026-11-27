@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f766e"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+    <pattern id="check" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#dbeafe" d="M0 0h14v14H0zm14 14h14v14H14z"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="230" fill="#fff" opacity=".08"/>
+  <rect x="120" y="72" width="960" height="531" rx="38" fill="#fff"/>
+  <text x="175" y="145" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#0f766e">KHẮC PHỤC LỖI · VIỀN ẢNH</text>
+  <rect x="180" y="190" width="340" height="340" rx="24" fill="url(#check)"/>
+  <circle cx="350" cy="310" r="64" fill="#fbbf24"/>
+  <path d="M248 484c17-86 53-128 102-128s85 42 102 128" fill="#60a5fa" stroke="#fff" stroke-width="12"/>
+  <circle cx="430" cy="260" r="74" fill="none" stroke="#0f766e" stroke-width="10"/>
+  <path d="M482 314l44 44" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/>
+  <path d="M274 355c18-6 29-5 43 1m-75 42c-8 10-11 20-14 34" fill="none" stroke="#f97316" stroke-width="7" stroke-dasharray="8 8"/>
+  <text x="575" y="278" font-family="Arial,sans-serif" font-size="25" fill="#64748b">Lẹm, quầng màu và răng cưa</text>
+  <text x="575" y="358" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f172a">Sửa ảnh bị lẹm</text>
+  <text x="575" y="414" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0f766e">viền sau tách nền</text>
+  <text x="575" y="485" font-family="Arial,sans-serif" font-size="22" fill="#64748b">Kiểm tra kết quả và cải thiện ảnh đầu vào</text>
+</svg>
